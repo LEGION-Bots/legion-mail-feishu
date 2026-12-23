@@ -1,0 +1,55 @@
+[project]
+name = "legion-mail-feishu"
+version = "0.1.0"
+description = "Feishu (Lark) self-built app as a mail channel for legion — an MCP server"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "kaluluosi", email = "kaluluosi@gmail.com" },
+]
+keywords = ["mcp", "model-context-protocol", "feishu", "lark", "mail", "legion"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Communications :: Chat",
+    "Topic :: Internet",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.29.0",
+    "lark-oapi>=1.10.0,<2",
+    "mcp>=2.4.0",
+]
+
+[project.urls]
+Homepage = "https://www.digitego.cn"
+Repository = "https://github.com/LEGION-Bots/legion-mail-feishu"
+Issues = "https://github.com/LEGION-Bots/legion-mail-feishu/issues"
+
+[project.scripts]
+legion-mail-feishu = "legion_mail_feishu.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
